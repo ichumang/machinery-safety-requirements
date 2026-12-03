@@ -82,6 +82,10 @@ How this repository handles it:
   - The main obligations apply from 11 December 2027.
   - See SYS-016 and [process/vulnerability-handling.md](process/vulnerability-handling.md).
 - **Radio Equipment Directive 2014/53/EU, including its cybersecurity delegated act:** applies only to the cellular-modem variant (CR-002, open).
+- **AI Act, as amended by Regulation (EU) 2026/1744 (in force 27 July 2026):**
+  - The amendment also changes the Machinery Regulation: the Commission is to adopt delegated acts that add the AI Act's high-risk requirements to Annex III.
+  - This does not apply to the SPS-800, which uses no machine learning.
+  - Re-check if a machine-learning function is ever added.
 - **Exhaust emissions:** the rules depend on how the set and its engine are classified (non-road mobile machinery or stationary plant). They are not assessed here.
 
 ## Not verified
