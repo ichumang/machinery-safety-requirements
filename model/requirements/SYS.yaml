@@ -1,0 +1,163 @@
+module: SYS
+title: System requirements
+description: Properties of the generating set as a whole. Safety requirements (SAF) refine these where a
+  hazard or an essential health and safety requirement applies.
+objects:
+  - id: SYS-001
+    text: The generating set shall deliver 800 kVA at 400 V, 50 Hz and power factor 0.8 as standby rating.
+    type: performance
+    allocation: ALT
+    verification: test
+    status: approved
+    baseline: BL-0.9
+    links: {satisfies: [STK-01]}
+
+  - id: SYS-002
+    text: When a start request is present in AUTO mode, the controller shall bring the set to rated voltage and frequency within 15 s.
+    type: performance
+    allocation: CTRL
+    verification: test
+    status: approved
+    baseline: BL-0.9
+    links: {satisfies: [STK-01]}
+
+  - id: SYS-003
+    text: The mode selector shall offer the operating modes OFF, MANUAL, AUTO and MAINTENANCE.
+    type: functional
+    allocation: CTRL
+    verification: inspection
+    status: approved
+    safety: true
+    ehsr: ["1.2.5"]
+    baseline: BL-0.9
+    links: {satisfies: [STK-02, STK-03]}
+
+  - id: SYS-004
+    text: The HMI, the mode selector and an emergency stop device shall be located behind a lockable viewing door on the outside of the container.
+    type: constraint
+    allocation: CONT
+    verification: inspection
+    status: approved
+    safety: true
+    ehsr: ["1.1.7", "1.6.4"]
+    baseline: BL-0.9
+    links: {satisfies: [STK-02]}
+
+  - id: SYS-005
+    text: The gateway shall publish operating data and alarms via Modbus TCP over Ethernet.
+    type: functional
+    allocation: GW
+    verification: test
+    status: approved
+    baseline: BL-1.0
+    links: {satisfies: [STK-04]}
+
+  - id: SYS-006
+    text: The mass of the set with an empty fuel tank shall not exceed 12 000 kg.
+    type: constraint
+    allocation: CONT
+    verification: test
+    status: approved
+    ehsr: ["1.1.5"]
+    baseline: BL-0.9
+    links: {satisfies: [STK-06]}
+
+  - id: SYS-007
+    text: The base tank shall hold fuel for at least 5 h of running at standby rating.
+    type: performance
+    allocation: FUEL
+    verification: analysis
+    status: approved
+    baseline: BL-0.9
+    links: {satisfies: [STK-01]}
+
+  - id: SYS-008
+    text: The safety functions SF-01 to SF-04 shall be implemented in a safety control channel that is independent of the genset controller and the gateway.
+    type: constraint
+    allocation: SAFE
+    verification: review
+    status: approved
+    safety: true
+    ehsr: ["1.2.1", "1.1.9"]
+    baseline: BL-0.9
+    links: {satisfies: [STK-07]}
+    rationale: Keeps the safety functions out of reach of network traffic and of controller software changes.
+
+  - id: SYS-009
+    text: The control and starting system shall operate from a 24 V DC battery supply.
+    type: constraint
+    allocation: BAT
+    verification: inspection
+    status: approved
+    baseline: BL-0.9
+    links: {satisfies: [STK-01]}
+
+  - id: SYS-010
+    text: While all doors are closed and the set runs at standby rating, the sound pressure level at 7 m shall not exceed 75 dB(A).
+    type: performance
+    allocation: CONT
+    verification: test
+    status: approved
+    ehsr: ["1.5.8"]
+    baseline: BL-0.9
+    links: {satisfies: [STK-09]}
+
+  - id: SYS-011
+    text: The set shall operate at ambient temperatures from -20 degC to +45 degC at altitudes up to 1000 m.
+    type: constraint
+    allocation: COOL
+    verification: analysis
+    status: approved
+    baseline: BL-0.9
+    links: {satisfies: [STK-01]}
+
+  - id: SYS-012
+    text: The container shall provide marked connection points for load cables, control signals, the external emergency-stop circuit and site earthing.
+    type: constraint
+    allocation: CONT
+    verification: inspection
+    status: approved
+    ehsr: ["1.5.4"]
+    baseline: BL-0.9
+    links: {satisfies: [STK-10]}
+
+  - id: SYS-013
+    text: The controller shall keep an event log of starts, stops, alarms, mode changes and parameter changes.
+    type: functional
+    allocation: CTRL
+    verification: test
+    status: approved
+    baseline: BL-1.0
+    links: {satisfies: [STK-04, STK-07]}
+
+  - id: SYS-014
+    text: The manufacturer shall provide the instructions for use in digital form and, on request at the time of purchase, a paper copy free of charge.
+    type: constraint
+    allocation: DOC
+    verification: review
+    status: approved
+    ehsr: ["1.7.4"]
+    legal: ["Art. 10(7)"]
+    baseline: BL-1.0
+    links: {satisfies: [STK-07]}
+    rationale: Article 10(7) of Regulation (EU) 2023/1230 allows digital instructions with a paper copy on request.
+
+  - id: SYS-015
+    text: The gateway shall forward start and stop requests of authenticated users with the operator role to the controller.
+    type: functional
+    allocation: GW
+    verification: test
+    status: approved
+    baseline: BL-1.1
+    cr: CR-001
+    links: {satisfies: [STK-05]}
+
+  - id: SYS-016
+    text: The manufacturer shall operate a vulnerability handling process for the set's digital elements with a published contact for reports.
+    type: constraint
+    allocation: GW
+    verification: review
+    status: approved
+    baseline: BL-1.0
+    legal: ["Regulation (EU) 2024/2847, Art. 14"]
+    links: {satisfies: [STK-08]}

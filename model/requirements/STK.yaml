@@ -1,0 +1,80 @@
+module: STK
+title: Stakeholder requirements
+description: Needs of operators, service, owner, transport, installer and regulator. Validated at system
+  level; every stakeholder requirement is satisfied by at least one system or safety requirement.
+objects:
+  - id: STK-01
+    text: When the mains supply fails, the generating set shall supply the emergency loads within 15 s.
+    type: performance
+    source: Operator
+    status: approved
+    baseline: BL-0.9
+
+  - id: STK-02
+    text: The generating set shall allow all routine operation and checks from outside the container.
+    type: functional
+    source: Operator
+    status: approved
+    safety: true
+    baseline: BL-0.9
+    rationale: Keeps operators out of the noise, heat and exhaust zone of the engine room.
+
+  - id: STK-03
+    text: The generating set shall allow maintenance with the engine stopped and every start prevented.
+    type: functional
+    source: Service
+    status: approved
+    safety: true
+    baseline: BL-0.9
+
+  - id: STK-04
+    text: The generating set shall report its operating state and alarms to the site network.
+    type: functional
+    source: Owner
+    status: approved
+    baseline: BL-0.9
+
+  - id: STK-05
+    text: The generating set shall accept start and stop requests for test runs from authorised users over the site network.
+    type: functional
+    source: Owner
+    status: approved
+    baseline: BL-1.1
+    cr: CR-001
+
+  - id: STK-06
+    text: The generating set shall be transportable and liftable as one unit with ISO container handling equipment.
+    type: constraint
+    source: Transport
+    status: approved
+    baseline: BL-0.9
+
+  - id: STK-07
+    text: The generating set shall conform to Regulation (EU) 2023/1230 when it is placed on the market from 20 January 2027.
+    type: constraint
+    source: Regulator
+    status: approved
+    safety: true
+    baseline: BL-0.9
+
+  - id: STK-08
+    text: The manufacturer shall receive, assess and report vulnerabilities of the set's digital elements during its support period.
+    type: constraint
+    source: Regulator (Regulation (EU) 2024/2847)
+    status: approved
+    baseline: BL-1.0
+    rationale: Reporting duties for actively exploited vulnerabilities apply since 11 September 2026.
+
+  - id: STK-09
+    text: The sound pressure level of the running set shall not exceed 75 dB(A) at 7 m.
+    type: performance
+    source: Site neighbours
+    status: approved
+    baseline: BL-0.9
+
+  - id: STK-10
+    text: The generating set shall connect to the site's earthing, load, control and emergency-stop circuits at marked interface points.
+    type: constraint
+    source: Installer
+    status: approved
+    baseline: BL-0.9

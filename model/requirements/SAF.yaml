@@ -1,0 +1,132 @@
+module: SAF
+title: Safety requirements
+description: Verifiable formulation of the protective measures of the risk assessment (model/hazards.yaml)
+  and of the applicable essential health and safety requirements (EHSR) of Annex III of Regulation
+  (EU) 2023/1230. Every object is linked to the measure it implements or the EHSR it addresses, and is
+  verified by at least one verification case.
+defaults: {safety: true, status: approved, baseline: BL-1.0}
+objects:
+  # --- Transport and lifting -------------------------------------------------------------
+  - {id: SAF-001, text: "The top corner castings and the container frame shall carry twice the mass of the set with an empty fuel tank when it is lifted at the four top corner castings.", type: constraint, allocation: CONT, verification: analysis, ehsr: ["1.1.5", "1.3.1"], links: {refines: [SYS-006]}}
+  - {id: SAF-002, text: "The container shall be marked with its mass, the position of its centre of gravity and the permitted lifting points.", type: information, allocation: CONT, verification: inspection, ehsr: ["1.1.5", "1.7.3"]}
+  - {id: SAF-003, text: "The instructions shall state that the set is lifted only with an empty fuel tank, by the four top corner castings and with a spreader.", type: information, allocation: DOC, verification: review, ehsr: ["1.1.5", "1.7.4"]}
+
+  # --- Moving parts --------------------------------------------------------------------------
+  - {id: SAF-004, text: "Fixed guards shall cover the radiator fans, the belt drive and the engine-to-alternator coupling at reach distances according to EN ISO 13857.", type: constraint, allocation: CONT, verification: inspection, ehsr: ["1.3.7", "1.3.8", "1.4.1", "1.4.2"]}
+  - {id: SAF-005, text: "The fixed guards shall be removable only with a tool, with fasteners that remain attached to the guard or the container when the guard is removed.", type: constraint, allocation: CONT, verification: inspection, ehsr: ["1.4.2"]}
+  - {id: SAF-006, text: "A warning sign at each fan and belt guard shall state that the guard is removed only with the engine stopped and starting prevented.", type: information, allocation: DOC, verification: inspection, ehsr: ["1.7.2"]}
+
+  # --- Unexpected start ----------------------------------------------------------------------
+  - {id: SAF-007, text: "While the mode selector is in MAINTENANCE, the safety control channel shall prevent every start of the engine, including automatic starts on mains failure and remote start requests.", type: functional, allocation: SAFE, verification: test, ehsr: ["1.2.3", "1.2.5", "1.6.3"], links: {refines: [SYS-003, SYS-008]}}
+  - {id: SAF-008, text: "The mode selector shall be lockable in MAINTENANCE with a personal padlock.", type: constraint, allocation: CTRL, verification: inspection, ehsr: ["1.6.3"]}
+  - {id: SAF-009, text: "The start inhibit SF-03 shall achieve performance level d according to EN ISO 13849-1.", type: constraint, allocation: SAFE, verification: analysis, ehsr: ["1.2.1"], links: {refines: [SYS-008]}}
+  - {id: SAF-010, text: "The battery isolator shall disconnect starter and control power and be lockable in the off position.", type: constraint, allocation: BAT, verification: inspection, ehsr: ["1.6.3"]}
+  - {id: SAF-011, text: "When an automatic or remote start is commanded, the set shall give an acoustic and a visual warning inside the container for at least 10 s before cranking.", type: functional, allocation: CTRL, verification: test, ehsr: ["1.2.3", "1.7.1"]}
+  - {id: SAF-012, text: "The instructions shall describe the lockout before guards are removed: MAINTENANCE locked, battery isolator locked off and circuit breaker locked open.", type: information, allocation: DOC, verification: review, ehsr: ["1.6.3", "1.7.4"]}
+
+  # --- Hot surfaces and fluids ---------------------------------------------------------------
+  - {id: SAF-013, text: "Exhaust parts within reach from the floor and from service positions shall be insulated or shielded so that their accessible surfaces stay below the burn threshold for unintended contact of EN ISO 13732-1.", type: constraint, allocation: EXH, verification: test, ehsr: ["1.5.5"]}
+  - {id: SAF-014, text: "Hot-surface warning signs shall be fixed next to the exhaust manifold, the turbocharger and the silencer.", type: information, allocation: DOC, verification: inspection, ehsr: ["1.7.2"]}
+  - {id: SAF-015, text: "The radiator filler cap shall vent the system pressure before it can be removed.", type: constraint, allocation: COOL, verification: inspection, ehsr: ["1.5.5"]}
+  - {id: SAF-016, text: "A label at the filler cap shall state that the cap is opened only when the engine is cold.", type: information, allocation: DOC, verification: inspection, ehsr: ["1.7.2"]}
+
+  # --- Exhaust gas ---------------------------------------------------------------------------
+  - {id: SAF-017, text: "The exhaust system inside the container shall be gas-tight at 1.5 times the maximum exhaust back pressure, with one bellows as its only flexible element.", type: constraint, allocation: EXH, verification: test, ehsr: ["1.5.13"]}
+  - {id: SAF-018, text: "While the engine runs, the cooling air flow shall pass through the engine room from the side louvres to the radiator.", type: constraint, allocation: COOL, verification: test, ehsr: ["1.5.13"]}
+  - {id: SAF-019, text: "If the CO concentration in the engine room exceeds 30 ppm, then the set shall give an acoustic and a visual alarm inside the container and at the HMI.", type: functional, allocation: CTRL, verification: test, ehsr: ["1.5.13", "1.7.1"]}
+  - {id: SAF-020, text: "The instructions shall require the inspection of all exhaust joints and the bellows at every service.", type: information, allocation: DOC, verification: review, ehsr: ["1.6.1", "1.7.4"]}
+
+  # --- Noise ---------------------------------------------------------------------------------
+  - {id: SAF-021, text: "The HMI, the mode selector and an emergency stop device shall be operable from outside the container while the engine runs.", type: constraint, allocation: CONT, verification: inspection, ehsr: ["1.1.7", "1.5.8", "1.6.4"], links: {refines: [SYS-004]}}
+  - {id: SAF-022, text: "The instructions shall state the A-weighted emission sound pressure level at the service positions inside the container and the sound power level of the set, with the measurement standards used.", type: information, allocation: DOC, verification: review, ehsr: ["1.5.8", "1.7.4"]}
+  - {id: SAF-023, text: "A sign requiring hearing protection shall be fixed at each personnel door.", type: information, allocation: DOC, verification: inspection, ehsr: ["1.7.2"]}
+
+  # --- Electrical ----------------------------------------------------------------------------
+  - {id: SAF-024, text: "Live parts in the generator terminal box and the switchgear shall be enclosed to at least IP2X by covers that can be removed only with a tool.", type: constraint, allocation: SWG, verification: inspection, ehsr: ["1.5.1"]}
+  - {id: SAF-025, text: "All exposed conductive parts, including the container, shall be connected to the protective bonding system with two marked connection points for site earthing.", type: constraint, allocation: CONT, verification: test, ehsr: ["1.5.1", "1.5.2", "1.5.16"]}
+  - {id: SAF-026, text: "The circuit breaker shall be lockable in the open position.", type: constraint, allocation: SWG, verification: inspection, ehsr: ["1.6.3"]}
+  - {id: SAF-027, text: "The instructions shall restrict work in the switchgear compartment to electrically skilled persons with the set isolated.", type: information, allocation: DOC, verification: review, ehsr: ["1.7.4"]}
+  - {id: SAF-028, text: "The switchgear assembly shall be verified according to EN IEC 61439-2.", type: constraint, allocation: SWG, verification: review, ehsr: ["1.5.1"]}
+  - {id: SAF-029, text: "The circuit breaker shall be operable with the compartment door closed.", type: constraint, allocation: SWG, verification: inspection, ehsr: ["1.2.2", "1.5.1"]}
+
+  # --- Fire ----------------------------------------------------------------------------------
+  - {id: SAF-030, text: "Fuel and lubricating oil lines and their joints shall be located below, or shielded from, exhaust parts whose surface can exceed 220 degC.", type: constraint, allocation: FUEL, verification: inspection, ehsr: ["1.5.6"]}
+  - {id: SAF-031, text: "When a fire detector responds, the safety control channel shall stop the engine and close the fuel shut-off valve within 2 s.", type: functional, allocation: SAFE, verification: test, ehsr: ["1.5.6"], links: {refines: [SYS-008]}}
+  - {id: SAF-032, text: "The fire detection shutdown SF-04 shall achieve performance level c according to EN ISO 13849-1.", type: constraint, allocation: SAFE, verification: analysis, ehsr: ["1.2.1"]}
+  - {id: SAF-033, text: "The base tank shall be double-walled with a leak detector that raises an alarm at the HMI.", type: constraint, allocation: FUEL, verification: test, ehsr: ["1.5.6", "1.5.13"]}
+  - {id: SAF-034, text: "The instructions shall specify the type, size and location of a fire extinguisher at the container.", type: information, allocation: DOC, verification: review, ehsr: ["1.7.4"]}
+
+  # --- Overspeed -----------------------------------------------------------------------------
+  - {id: SAF-035, text: "If the engine speed exceeds 115 % of rated speed, then the overspeed device shall close the fuel shut-off valve independently of the genset controller.", type: functional, allocation: SAFE, verification: test, ehsr: ["1.3.2", "1.3.3", "1.2.1"], links: {refines: [SYS-008]}}
+  - {id: SAF-036, text: "The overspeed shutdown SF-02 shall achieve performance level d according to EN ISO 13849-1.", type: constraint, allocation: SAFE, verification: analysis, ehsr: ["1.2.1"]}
+  - {id: SAF-037, text: "The overspeed device shall use its own speed sensor, separate from the governor sensor.", type: constraint, allocation: SAFE, verification: inspection, ehsr: ["1.2.1", "1.3.2"]}
+
+  # --- Persons inside, emergency stop ----------------------------------------------------------
+  - {id: SAF-038, text: "Each personnel door shall open from the inside without key or tool, also when it is locked from the outside.", type: constraint, allocation: CONT, verification: test, ehsr: ["1.5.14"]}
+  - {id: SAF-039, text: "An emergency stop device shall be located inside the container next to each personnel door.", type: constraint, allocation: CONT, verification: inspection, ehsr: ["1.2.4"]}
+  - {id: SAF-040, text: "The container lighting shall provide at least 200 lx at the service positions and stay on for at least 30 min after loss of all power.", type: performance, allocation: CONT, verification: test, ehsr: ["1.1.4", "1.5.14"]}
+  - {id: SAF-041, text: "The emergency stop devices shall be latching devices with a red actuator on a yellow background according to EN ISO 13850.", type: constraint, allocation: SAFE, verification: inspection, ehsr: ["1.2.4"]}
+  - {id: SAF-042, text: "When an emergency stop device is actuated, the safety control channel shall close the fuel shut-off valve, open the circuit breaker and latch the stop command until the device is reset.", type: functional, allocation: SAFE, verification: test, ehsr: ["1.2.4"], links: {refines: [SYS-008]}}
+  - {id: SAF-043, text: "The emergency stop function SF-01 shall achieve performance level d according to EN ISO 13849-1.", type: constraint, allocation: SAFE, verification: analysis, ehsr: ["1.2.1", "1.2.4"]}
+  - {id: SAF-044, text: "An emergency stop device shall be located at the outside HMI and outside next to each personnel door.", type: constraint, allocation: CONT, verification: inspection, ehsr: ["1.2.4"]}
+  - {id: SAF-045, text: "The safety control channel shall provide an input for the site emergency-stop circuit that acts like the set's own emergency stop devices.", type: functional, allocation: SAFE, verification: test, ehsr: ["1.2.4"], links: {refines: [SYS-012]}}
+  - {id: SAF-046, text: "If an emergency stop device is reset, then the set shall remain stopped until a new start command is given.", type: functional, allocation: SAFE, verification: test, ehsr: ["1.2.3", "1.2.4"]}
+
+  # --- Access, slipping, falling ---------------------------------------------------------------
+  - {id: SAF-047, text: "The engine room floor shall be anti-slip chequer plate with drip trays under the engine and the radiator.", type: constraint, allocation: CONT, verification: inspection, ehsr: ["1.5.15"]}
+  - {id: SAF-048, text: "The roof shall have anchor points for fall-arrest equipment next to the exhaust silencer.", type: constraint, allocation: CONT, verification: inspection, ehsr: ["1.5.15", "1.6.2"]}
+  - {id: SAF-049, text: "The instructions shall require a mobile elevating work platform or fall-arrest equipment for work on the roof.", type: information, allocation: DOC, verification: review, ehsr: ["1.7.4"]}
+
+  # --- Errors of fitting -----------------------------------------------------------------------
+  - {id: SAF-050, text: "The fuel supply and return connections shall have different coupling sizes.", type: constraint, allocation: FUEL, verification: inspection, ehsr: ["1.5.4"]}
+  - {id: SAF-051, text: "Load terminals, control terminals and earthing points shall be marked with their function.", type: information, allocation: SWG, verification: inspection, ehsr: ["1.5.4", "1.7.1"], links: {refines: [SYS-012]}}
+  - {id: SAF-052, text: "The commissioning checklist shall include the check of phase sequence, fuel connections and earthing before the first start.", type: information, allocation: DOC, verification: review, ehsr: ["1.5.4", "1.7.4"]}
+
+  # --- Control system and protection against corruption ----------------------------------------
+  - {id: SAF-053, text: "The safety functions SF-01 to SF-04 and their parameters shall not be changeable through the gateway or the controller's network interface.", type: constraint, allocation: SAFE, verification: test, ehsr: ["1.1.9", "1.2.1"], links: {refines: [SYS-008]}}
+  - id: SAF-054
+    text: "The gateway shall provide no write access to the controller other than the start and stop requests of SYS-015."
+    type: constraint
+    allocation: GW
+    verification: test
+    ehsr: ["1.1.9"]
+    links: {refines: [SYS-005, SYS-015]}
+    cr: CR-001
+    history:
+      - {baseline: BL-1.0, text: "The gateway shall provide read access to operating data and alarms only."}
+  - {id: SAF-055, text: "The controller shall log every change of software version, configuration and parameters with date, time and user, and keep each entry for at least 5 years.", type: functional, allocation: CTRL, verification: test, ehsr: ["1.1.9", "1.2.1"], links: {refines: [SYS-013]}}
+  - {id: SAF-056, text: "The HMI shall display the versions of the installed safety-related software at all times.", type: functional, allocation: CTRL, verification: inspection, ehsr: ["1.1.9"]}
+  - {id: SAF-057, text: "The controller's service port shall be behind the lockable HMI door and require user authentication.", type: constraint, allocation: CTRL, verification: test, ehsr: ["1.1.9"]}
+  - {id: SAF-058, text: "The instructions shall state the network segregation required on site and the contact for reporting vulnerabilities.", type: information, allocation: DOC, verification: review, ehsr: ["1.1.9", "1.7.4"]}
+
+  # --- Power supply failure ----------------------------------------------------------------------
+  - {id: SAF-059, text: "If the 24 V control supply fails, then the fuel shut-off valve shall close.", type: functional, allocation: FUEL, verification: test, ehsr: ["1.2.6"]}
+  - {id: SAF-060, text: "When the control supply returns, the set shall start only if AUTO is selected and a start request is present, and only after the pre-start warning.", type: functional, allocation: CTRL, verification: test, ehsr: ["1.2.3", "1.2.6"]}
+  - {id: SAF-061, text: "The instructions shall require the connection of the container to the site lightning protection and earthing system.", type: information, allocation: DOC, verification: review, ehsr: ["1.5.16", "1.7.4"]}
+
+  # --- Batteries, handling, substances -------------------------------------------------------------
+  - {id: SAF-062, text: "The starting batteries shall be valve-regulated lead-acid batteries in a ventilated box with insulating terminal covers.", type: constraint, allocation: BAT, verification: inspection, ehsr: ["1.5.7", "1.5.1"]}
+  - {id: SAF-063, text: "The battery charger shall compensate the charging voltage for battery temperature.", type: functional, allocation: BAT, verification: test, ehsr: ["1.5.7"]}
+  - {id: SAF-064, text: "The instructions shall state the mass of every service part heavier than 25 kg.", type: information, allocation: DOC, verification: review, ehsr: ["1.1.6", "1.7.4"]}
+  - {id: SAF-065, text: "The instructions shall list the fluids used, refer to their safety data sheets and describe how they are drained and disposed of.", type: information, allocation: DOC, verification: review, ehsr: ["1.1.3", "1.5.13", "1.7.4"]}
+  - {id: SAF-066, text: "The drain points for fuel, oil and coolant shall be reachable from the container floor without dismantling parts.", type: constraint, allocation: CONT, verification: inspection, ehsr: ["1.6.1"]}
+
+  # --- Controls, stability, further EHSR -----------------------------------------------------------
+  - {id: SAF-067, text: "The HMI controls shall be mounted between 0.9 m and 1.6 m above ground level.", type: constraint, allocation: CONT, verification: inspection, ehsr: ["1.1.6", "1.2.2"]}
+  - {id: SAF-068, text: "The stop command at the HMI shall have priority over every start command.", type: functional, allocation: CTRL, verification: test, ehsr: ["1.2.4"]}
+  - {id: SAF-069, text: "Each position of the mode selector shall correspond to exactly one operating mode.", type: constraint, allocation: CTRL, verification: inspection, ehsr: ["1.2.5"], links: {refines: [SYS-003]}}
+  - {id: SAF-070, text: "The instructions shall specify the levelness and load capacity of the foundation and the fixing of the container.", type: information, allocation: DOC, verification: review, ehsr: ["1.3.1", "1.7.4"]}
+  - {id: SAF-071, text: "Accessible edges and corners of sheet metal parts shall be deburred or covered.", type: constraint, allocation: CONT, verification: inspection, ehsr: ["1.3.4"]}
+  - {id: SAF-072, text: "A manual valve at the tank outlet shall isolate the fuel supply.", type: constraint, allocation: FUEL, verification: inspection, ehsr: ["1.5.3", "1.6.3"]}
+  - {id: SAF-073, text: "At accessible positions outside the closed switchgear compartment, the 50 Hz magnetic flux density at rated current shall not exceed 100 uT.", type: performance, allocation: SWG, verification: test, ehsr: ["1.5.10"]}
+  - {id: SAF-074, text: "The safety control channel shall keep its functions at the immunity test levels for industrial environments of EN IEC 61000-6-2.", type: performance, allocation: SAFE, verification: test, ehsr: ["1.5.11", "1.2.1"]}
+  - {id: SAF-075, text: "The level checks for oil, coolant and fuel shall be reachable from the container floor without climbing.", type: constraint, allocation: CONT, verification: inspection, ehsr: ["1.6.2", "1.6.1"]}
+  - {id: SAF-076, text: "The HMI shall show alarms and warnings with symbols and in the language of the country of use.", type: functional, allocation: CTRL, verification: inspection, ehsr: ["1.7.1"]}
+  - {id: SAF-077, text: "The rating plate shall show the manufacturer, type, serial number, year of construction, mass, rating data and the CE marking.", type: information, allocation: DOC, verification: inspection, ehsr: ["1.7.3"]}
+  - {id: SAF-078, text: "The instructions for use shall cover the content required by Annex III section 1.7.4 of Regulation (EU) 2023/1230 for every lifecycle phase.", type: information, allocation: DOC, verification: review, ehsr: ["1.7.4"], links: {refines: [SYS-014]}}
+  - {id: SAF-079, text: "The EU declaration of conformity shall follow Annex V Part A of Regulation (EU) 2023/1230 and be linked from the instructions.", type: information, allocation: DOC, verification: review, ehsr: ["1.7.4"], legal: ["Art. 21", "Annex V Part A"]}
+  - {id: SAF-080, text: "The instructions shall require that fans and engine have come to rest before a guard is removed.", type: information, allocation: DOC, verification: review, ehsr: ["1.3.9", "1.7.4"]}
+
+  # --- Added by CR-001 (remote start and stop) --------------------------------------------------------
+  - {id: SAF-081, text: "If a remote start request arrives while OFF or MAINTENANCE is selected, then the controller shall reject the request and log it.", type: functional, allocation: CTRL, verification: test, ehsr: ["1.1.9", "1.2.3"], baseline: BL-1.1, cr: CR-001, links: {refines: [SYS-015]}}
+  - {id: SAF-082, text: "The gateway shall authenticate each remote user with an individual account before it forwards a start or stop request.", type: functional, allocation: GW, verification: test, ehsr: ["1.1.9"], baseline: BL-1.1, cr: CR-001, links: {refines: [SYS-015]}}

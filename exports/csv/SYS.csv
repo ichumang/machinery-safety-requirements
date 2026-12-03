@@ -1,0 +1,17 @@
+ID,Text,Type,Status,Safety related,Verification method,Allocation,EHSR,Legal basis,Baseline,Change request
+SYS-001,"The generating set shall deliver 800 kVA at 400 V, 50 Hz and power factor 0.8 as standby rating.",performance,approved,no,test,ALT,,,BL-0.9,
+SYS-002,"When a start request is present in AUTO mode, the controller shall bring the set to rated voltage and frequency within 15 s.",performance,approved,no,test,CTRL,,,BL-0.9,
+SYS-003,"The mode selector shall offer the operating modes OFF, MANUAL, AUTO and MAINTENANCE.",functional,approved,yes,inspection,CTRL,1.2.5,,BL-0.9,
+SYS-004,"The HMI, the mode selector and an emergency stop device shall be located behind a lockable viewing door on the outside of the container.",constraint,approved,yes,inspection,CONT,1.1.7 1.6.4,,BL-0.9,
+SYS-005,The gateway shall publish operating data and alarms via Modbus TCP over Ethernet.,functional,approved,no,test,GW,,,BL-1.0,
+SYS-006,The mass of the set with an empty fuel tank shall not exceed 12 000 kg.,constraint,approved,no,test,CONT,1.1.5,,BL-0.9,
+SYS-007,The base tank shall hold fuel for at least 5 h of running at standby rating.,performance,approved,no,analysis,FUEL,,,BL-0.9,
+SYS-008,The safety functions SF-01 to SF-04 shall be implemented in a safety control channel that is independent of the genset controller and the gateway.,constraint,approved,yes,review,SAFE,1.2.1 1.1.9,,BL-0.9,
+SYS-009,The control and starting system shall operate from a 24 V DC battery supply.,constraint,approved,no,inspection,BAT,,,BL-0.9,
+SYS-010,"While all doors are closed and the set runs at standby rating, the sound pressure level at 7 m shall not exceed 75 dB(A).",performance,approved,no,test,CONT,1.5.8,,BL-0.9,
+SYS-011,The set shall operate at ambient temperatures from -20 degC to +45 degC at altitudes up to 1000 m.,constraint,approved,no,analysis,COOL,,,BL-0.9,
+SYS-012,"The container shall provide marked connection points for load cables, control signals, the external emergency-stop circuit and site earthing.",constraint,approved,no,inspection,CONT,1.5.4,,BL-0.9,
+SYS-013,"The controller shall keep an event log of starts, stops, alarms, mode changes and parameter changes.",functional,approved,no,test,CTRL,,,BL-1.0,
+SYS-014,"The manufacturer shall provide the instructions for use in digital form and, on request at the time of purchase, a paper copy free of charge.",constraint,approved,no,review,DOC,1.7.4,Art. 10(7),BL-1.0,
+SYS-015,The gateway shall forward start and stop requests of authenticated users with the operator role to the controller.,functional,approved,no,test,GW,,,BL-1.1,CR-001
+SYS-016,The manufacturer shall operate a vulnerability handling process for the set's digital elements with a published contact for reports.,constraint,approved,no,review,GW,,"Regulation (EU) 2024/2847, Art. 14",BL-1.0,

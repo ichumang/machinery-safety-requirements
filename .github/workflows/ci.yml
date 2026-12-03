@@ -1,0 +1,19 @@
+name: model check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - name: Check model, regenerate docs and exports, run tests
+        run: make all
+      - name: Committed outputs match the model
+        run: git diff --exit-code

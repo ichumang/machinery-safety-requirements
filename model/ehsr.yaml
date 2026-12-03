@@ -1,0 +1,64 @@
+# Applicability of the essential health and safety requirements of Annex III of
+# Regulation (EU) 2023/1230 to the SPS-800. Headings as in Annex III.
+# applicable: yes - addressed by the requirements whose `ehsr` attribute names the item
+#             (computed by the tool) or by the reference in `covered_by`;
+#             no  - justification required.
+
+items:
+  - {id: "1.1.1", title: "Applicability", applicable: general, note: "Definitions and general provisions of chapter 1."}
+  - {id: "1.1.2", title: "Principles of safety integration", applicable: yes, covered_by: "Risk assessment and three-step risk reduction (model/hazards.yaml, docs/generated/risk-assessment.md)"}
+  - {id: "1.1.3", title: "Materials and products", applicable: yes}
+  - {id: "1.1.4", title: "Lighting", applicable: yes}
+  - {id: "1.1.5", title: "Design of machinery or a related product to facilitate its handling", applicable: yes}
+  - {id: "1.1.6", title: "Ergonomics", applicable: yes}
+  - {id: "1.1.7", title: "Operating positions", applicable: yes}
+  - {id: "1.1.8", title: "Seating", applicable: no, justification: "No operating position at which work is done seated or standing for long periods; all operation is at the outside HMI."}
+  - {id: "1.1.9", title: "Protection against corruption", applicable: yes}
+  - {id: "1.2.1", title: "Safety and reliability of control systems", applicable: yes}
+  - {id: "1.2.2", title: "Control devices", applicable: yes}
+  - {id: "1.2.3", title: "Starting", applicable: yes}
+  - {id: "1.2.4", title: "Stopping", applicable: yes, note: "Normal stop and emergency stop (SF-01) used; no operational stop; 1.2.4.4 met by the input for the site emergency-stop circuit."}
+  - {id: "1.2.5", title: "Selection of control or operating modes", applicable: yes}
+  - {id: "1.2.6", title: "Failure of the power supply or communication network connection", applicable: yes}
+  - {id: "1.3.1", title: "Risk of loss of stability", applicable: yes}
+  - {id: "1.3.2", title: "Risk of break-up during operation", applicable: yes}
+  - {id: "1.3.3", title: "Risks due to falling or ejected objects", applicable: yes, note: "Ejected parts after overspeed; no falling objects in normal use."}
+  - {id: "1.3.4", title: "Risks due to surfaces, edges or angles", applicable: yes}
+  - {id: "1.3.5", title: "Risks related to a combined machinery or related product", applicable: no, justification: "The set performs one application; it is not a combination of machines for different operations."}
+  - {id: "1.3.6", title: "Risks related to variations in operating conditions", applicable: no, justification: "No tools or workpieces; operating conditions do not change with use."}
+  - {id: "1.3.7", title: "Risks related to moving parts", applicable: yes}
+  - {id: "1.3.8", title: "Choice of protection against risks arising from moving parts", applicable: yes, note: "Transmission parts (fans, belts, coupling) guarded by fixed guards."}
+  - {id: "1.3.9", title: "Risks of uncontrolled movements", applicable: yes}
+  - {id: "1.4.1", title: "General requirements (guards and protective devices)", applicable: yes}
+  - {id: "1.4.2", title: "Special requirements for guards", applicable: yes, note: "Fixed guards only; no movable or adjustable guards."}
+  - {id: "1.4.3", title: "Special requirements for protective devices", applicable: no, justification: "No protective devices in the sense of 1.4.3 (e.g. presence-sensing devices) are used; access to moving parts needs a tool and a stopped engine."}
+  - {id: "1.5.1", title: "Electricity supply", applicable: yes}
+  - {id: "1.5.2", title: "Static electricity", applicable: yes, note: "Bonding of tank and container, relevant at refuelling."}
+  - {id: "1.5.3", title: "Energy supply other than electricity", applicable: yes, note: "Fuel supply."}
+  - {id: "1.5.4", title: "Errors of fitting", applicable: yes}
+  - {id: "1.5.5", title: "Extreme temperatures", applicable: yes}
+  - {id: "1.5.6", title: "Fire", applicable: yes}
+  - {id: "1.5.7", title: "Explosion", applicable: yes, note: "Battery hydrogen."}
+  - {id: "1.5.8", title: "Noise", applicable: yes}
+  - {id: "1.5.9", title: "Vibrations", applicable: yes, note: "No person is exposed to vibration in operation; supplier vibration data feed the mounting design."}
+  - {id: "1.5.10", title: "Radiation", applicable: yes, note: "50 Hz magnetic fields of power conductors."}
+  - {id: "1.5.11", title: "External radiation", applicable: yes, note: "Electromagnetic immunity of the safety control channel."}
+  - {id: "1.5.12", title: "Laser radiation", applicable: no, justification: "No laser equipment."}
+  - {id: "1.5.13", title: "Emissions of hazardous materials and substances", applicable: yes}
+  - {id: "1.5.14", title: "Risk of being trapped in a machine", applicable: yes}
+  - {id: "1.5.15", title: "Risk of slipping, tripping or falling", applicable: yes}
+  - {id: "1.5.16", title: "Lightning", applicable: yes}
+  - {id: "1.6.1", title: "Machinery or related product maintenance", applicable: yes}
+  - {id: "1.6.2", title: "Access to operating positions and servicing points", applicable: yes}
+  - {id: "1.6.3", title: "Isolation of energy sources", applicable: yes}
+  - {id: "1.6.4", title: "Operator intervention", applicable: yes}
+  - {id: "1.6.5", title: "Cleaning of internal parts", applicable: no, justification: "No internal parts that contain dangerous substances have to be cleaned by entering them."}
+  - {id: "1.7.1", title: "Information and warnings on the machinery or related product", applicable: yes}
+  - {id: "1.7.2", title: "Warning of residual risks", applicable: yes}
+  - {id: "1.7.3", title: "Marking of machinery or related products", applicable: yes}
+  - {id: "1.7.4", title: "Instructions for use", applicable: yes}
+  - {id: "2", title: "Supplementary requirements for certain categories (foodstuffs, cosmetics or pharmaceuticals; hand-held or hand-guided; wood and similar; pesticides)", applicable: no, justification: "The set belongs to none of these categories."}
+  - {id: "3", title: "Supplementary requirements for risks due to mobility", applicable: no, justification: "Stationary; transported as a load and not run during transport."}
+  - {id: "4", title: "Supplementary requirements for risks due to lifting operations", applicable: no, justification: "The set performs no lifting operation; its own lifting as a load is covered by 1.1.5."}
+  - {id: "5", title: "Supplementary requirements for underground work", applicable: no, justification: "Not intended for underground work."}
+  - {id: "6", title: "Supplementary requirements for the lifting of persons", applicable: no, justification: "Does not lift persons."}

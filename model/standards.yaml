@@ -1,0 +1,26 @@
+# Standards applied as the state of the art. Status as researched in December 2026:
+# - The list of harmonised standards under the Machinery Directive 2006/42/EC is repealed with effect
+#   from 20 January 2027 (Implementing Decision (EU) 2026/2015).
+# - Up to late November 2026 no harmonised standard had been cited in the Official Journal under
+#   Regulation (EU) 2023/1230; the Commission announced a first list before the end of 2026.
+# Consequence (docs/conformity-route.md): conformity is shown against each EHSR directly; a presumption
+# of conformity (Article 20(1)) is claimed only for references actually cited under the Regulation.
+
+standards:
+  - {ref: EN ISO 12100:2010, type: A, title: "Safety of machinery - General principles for design - Risk assessment and risk reduction", used_for: "Method of the risk assessment and risk reduction", note: "Revision ISO/DIS 12100 (third enquiry in 2026) adds cybersecurity and protection against corruption; not yet published."}
+  - {ref: ISO/TR 14121-2:2012, type: guidance, title: "Safety of machinery - Risk assessment - Part 2: Practical guidance and examples of methods", used_for: "Choice of the hybrid risk estimation scheme"}
+  - {ref: EN ISO 13849-1:2023, type: B1, title: "Safety of machinery - Safety-related parts of control systems - Part 1: General principles for design", used_for: "PLr determination and design/validation of SF-01 to SF-04"}
+  - {ref: EN ISO 13850:2015, type: B2, title: "Safety of machinery - Emergency stop function - Principles for design", used_for: SF-01}
+  - {ref: EN ISO 14118:2017, type: B2, title: "Safety of machinery - Prevention of unexpected start-up", used_for: "SF-03 and energy isolation"}
+  - {ref: EN ISO 14120:2015, type: B2, title: "Safety of machinery - Guards - General requirements for the design and construction of fixed and movable guards", used_for: "Fixed guards"}
+  - {ref: EN ISO 13857:2019, type: B1, title: "Safety of machinery - Safety distances to prevent hazard zones being reached by upper and lower limbs", used_for: "Guard reach distances"}
+  - {ref: EN ISO 13732-1:2008, type: B1, title: "Ergonomics of the thermal environment - Methods for the assessment of human responses to contact with surfaces - Part 1: Hot surfaces", used_for: "Burn thresholds"}
+  - {ref: EN 60204-1:2018, type: B2, title: "Safety of machinery - Electrical equipment of machines - Part 1: General requirements", used_for: "Control circuits, emergency stop wiring, protective bonding principles"}
+  - {ref: EN IEC 61439-2:2021, type: product, title: "Low-voltage switchgear and controlgear assemblies - Part 2: Power switchgear and controlgear assemblies", used_for: "Switchgear compartment"}
+  - {ref: ISO 8528-13:2026, type: C, title: "Reciprocating internal combustion engine driven alternating current generating sets - Part 13: Safety", used_for: "Product-specific requirements of the generating set", note: "Second edition, March 2026; the first edition (2016) was published in Europe as EN ISO 8528-13:2016."}
+  - {ref: ISO 20607:2019, type: B, title: "Safety of machinery - Instruction handbook - General drafting principles", used_for: "Instructions for use"}
+  - {ref: ISO 3744:2010, type: measurement, title: "Acoustics - Determination of sound power levels and sound energy levels of noise sources using sound pressure - Engineering methods for an essentially free field over a reflecting plane", used_for: "Sound power level for the noise declaration"}
+  - {ref: ISO 11201:2010, type: measurement, title: "Acoustics - Noise emitted by machinery and equipment - Determination of emission sound pressure levels at a work station and at other specified positions in an essentially free field over a reflecting plane with negligible environmental corrections", used_for: "Emission sound pressure at service positions"}
+  - {ref: EN IEC 61000-6-2:2019, type: EMC, title: "Electromagnetic compatibility (EMC) - Part 6-2: Generic standards - Immunity standard for industrial environments", used_for: "Immunity of the safety control channel"}
+  - {ref: EN 50742:2025, type: B, title: "Safety of machinery - Protection against corruption", used_for: "Measures for EHSR 1.1.9", note: "Published; not cited as harmonised under the Directive; status under the Regulation to be watched."}
+  - {ref: IEC 62443-4-2:2019, type: security, title: "Security for industrial automation and control systems - Part 4-2: Technical security requirements for IACS components", used_for: "Security requirements of gateway and controller"}

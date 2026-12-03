@@ -1,0 +1,16 @@
+module: SUP
+title: Supplier requirements - engine as partly completed machinery
+description: What the integrator needs from the engine supplier so that the engine can be incorporated
+  safely (Article 11 and Annexes V Part B and XI of Regulation (EU) 2023/1230). The same list is, seen
+  from the other side, a checklist for an engine manufacturer's own assembly instructions.
+defaults: {safety: true, status: approved, baseline: BL-1.0, allocation: ENG, verification: review}
+objects:
+  - {id: SUP-01, text: "The engine supplier shall provide an EU declaration of incorporation that lists the essential health and safety requirements of Annex III applied and fulfilled.", type: information, annex_xi: declaration, legal: ["Art. 11(2)", "Annex V Part B"]}
+  - {id: SUP-02, text: "The engine assembly instructions shall state the conditions for incorporation, including permitted mounting, maximum exhaust back pressure and maximum fuel supply pressure.", type: information, annex_xi: conditions for incorporation, legal: ["Annex XI"], ehsr: ["1.5.4"]}
+  - {id: SUP-03, text: "The rotating parts of the engine shall be designed for at least 125 % of rated speed, as stated in the assembly instructions.", type: constraint, annex_xi: design limits, ehsr: ["1.3.2"]}
+  - {id: SUP-04, text: "The engine shall provide a mounting point and a target for a second, independent speed sensor.", type: constraint, annex_xi: installation and connection, ehsr: ["1.2.1", "1.3.2"], verification: inspection}
+  - {id: SUP-05, text: "The assembly instructions shall state the maximum surface temperatures of the engine's exhaust parts.", type: information, annex_xi: data for the final machinery, ehsr: ["1.5.5"]}
+  - {id: SUP-06, text: "The assembly instructions shall state the sound power level and the vibration data of the engine.", type: information, annex_xi: noise and vibration, ehsr: ["1.5.8", "1.5.9"]}
+  - {id: SUP-07, text: "The engine lifting eyes shall be marked as rated for lifting the engine alone only.", type: information, annex_xi: handling and transport, ehsr: ["1.1.5"], verification: inspection}
+  - {id: SUP-08, text: "The engine control unit shall report its software version and keep a log of parameter changes that the integrator can read.", type: functional, annex_xi: data for the final machinery, ehsr: ["1.1.9"], verification: test}
+  - {id: SUP-09, text: "The assembly instructions shall list the residual risks that the integrator must cover, including guarding of the flywheel and the fan drive.", type: information, annex_xi: residual risks, ehsr: ["1.7.2"]}

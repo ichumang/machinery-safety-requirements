@@ -1,0 +1,68 @@
+# Safety functions (EN ISO 13849-1:2023). PLr from the risk graph: S severity (1 slight,
+# 2 serious), F frequency/exposure (1 seldom/short, 2 frequent/long), P avoidance
+# (1 possible, 2 scarcely possible). The tool recomputes PLr and fails if it differs.
+
+safety_functions:
+  - id: SF-01
+    name: Emergency stop
+    trigger: Actuation of any emergency stop device (inside next to each door, at the outside HMI,
+      outside at each door) or opening of the external site emergency-stop input.
+    reaction: Fuel shut-off valve closes, circuit breaker opens, stop command latched until reset.
+    safe_state: Engine stopped, generator disconnected.
+    response_time: 1 s to fuel valve closed
+    risk_graph: {S: 2, F: 1, P: 2}
+    plr: d
+    rationale: Complementary measure for entanglement, trapped persons and fire; serious injury possible,
+      persons rarely in the danger zone, avoidance scarcely possible once caught.
+    category: 3
+    stop_category: 0
+    requirements: [SAF-039, SAF-042, SAF-043, SAF-044, SAF-045, SAF-046]
+
+  - id: SF-02
+    name: Independent overspeed shutdown
+    trigger: Engine speed above 115 % of rated speed, measured by the device's own sensor.
+    reaction: Fuel shut-off valve closes, independent of governor and genset controller.
+    safe_state: Engine stopped.
+    response_time: 0.2 s from trip speed to valve de-energised
+    risk_graph: {S: 2, F: 1, P: 2}
+    plr: d
+    rationale: Break-up of rotating parts can kill persons near the container; exposure is limited to
+      runs; ejected parts cannot be avoided.
+    category: 3
+    stop_category: 0
+    requirements: [SAF-035, SAF-036, SAF-037]
+
+  - id: SF-03
+    name: Start inhibit in MAINTENANCE mode
+    trigger: Mode selector in MAINTENANCE (lockable).
+    reaction: Starter and fuel-valve enable circuits interrupted; automatic, remote and manual start requests have no effect.
+    safe_state: Engine cannot be started.
+    response_time: Effective before any start sequence can begin
+    risk_graph: {S: 2, F: 1, P: 2}
+    plr: d
+    rationale: Unexpected start with guards removed can cause amputation or death; maintenance is
+      monthly; a start without warning cannot be avoided.
+    category: 3
+    stop_category: null
+    requirements: [SAF-007, SAF-008, SAF-009]
+
+  - id: SF-04
+    name: Fire detection shutdown
+    trigger: Response of a heat detector in the engine room.
+    reaction: Engine stopped and fuel shut-off valve closed; alarm at the HMI and to the gateway.
+    safe_state: Engine stopped, fuel supply closed.
+    response_time: 2 s from detector signal
+    risk_graph: {S: 2, F: 1, P: 1}
+    plr: c
+    rationale: Fire develops over seconds to minutes and is perceptible; persons can leave through
+      doors that always open from inside (SAF-038).
+    category: 2
+    stop_category: 0
+    requirements: [SAF-031, SAF-032]
+
+# Functions of the controller that protect the machine, not persons. They are not safety
+# functions in the sense of EN ISO 13849-1 and carry no PLr; listed to make the boundary explicit.
+machine_protection:
+  - Shutdown on low lubricating oil pressure
+  - Shutdown on high coolant temperature
+  - Generator protection (overcurrent, over/under voltage and frequency) by the circuit breaker trip unit

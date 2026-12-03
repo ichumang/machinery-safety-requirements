@@ -1,0 +1,41 @@
+# Risk estimation and evaluation method (EN ISO 12100:2010, 5.5 and 5.6).
+# A hybrid scheme in the spirit of ISO/TR 14121-2: severity of harm, and the probability of
+# occurrence of harm estimated from three parameters whose scores are added up to a class C.
+
+severity:
+  1: Slight - first aid, fully reversible within days
+  2: Serious, reversible - medical treatment, lost working time
+  3: Serious, irreversible - permanent impairment (amputation, hearing loss, severe burns)
+  4: Fatal, or several persons seriously injured
+
+exposure:                 # Fr - frequency and duration of exposure of a person to the hazard
+  1: Once a year or less, or only during rare tasks
+  2: About monthly (e.g. monthly test run, scheduled maintenance)
+  3: About weekly
+  4: About daily
+  5: Several times a day or continuous presence
+
+probability:              # Pr - probability of occurrence of the hazardous event
+  1: Negligible - prevented by design or a safety function; failure only if several measures fail
+  2: Rare - known in the industry, not expected during the life of one machine
+  3: Possible - can happen during the life of one machine
+  4: Likely - expected to happen during the life of one machine
+  5: Very likely - expected to happen repeatedly
+
+avoidance:                # Av - possibility of avoiding or limiting the harm
+  1: Likely - slow development, clearly perceptible, time to react
+  3: Possible - perceptible, but little time to react
+  5: Impossible - not perceptible (e.g. CO, unexpected start) or too fast
+
+# Class C = Fr + Pr + Av (3..15). Risk level per severity:
+levels:
+  1: {H: 99, M: 13}       # S1: never H, M from C >= 13
+  2: {H: 12, M: 9}
+  3: {H: 10, M: 7}
+  4: {H: 9, M: 6}
+
+evaluation:
+  H: Not acceptable. Protective measures by design or safeguarding (steps 1 and 2) are required;
+    information for use alone is not sufficient.
+  M: Reduce further unless the state of the art is reached; the justification is recorded with the hazard.
+  L: Adequately reduced. Residual risks are covered by information for use where relevant.

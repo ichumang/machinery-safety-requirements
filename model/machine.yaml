@@ -1,0 +1,93 @@
+# Limits of the machine (EN ISO 12100:2010, 5.3) and context of the risk assessment.
+# The product is fictional and generic; values are plausible design values, not data of a real product.
+
+id: SPS-800
+name: SPS-800 containerised standby generating set
+summary: >
+  Stationary diesel-engine generating set, 800 kVA / 640 kWe standby rating, 400 V 50 Hz, 1500 min-1,
+  built into a sound-attenuated 20 ft container for outdoor installation. It starts automatically on
+  mains failure and supplies a building's emergency loads until mains power returns.
+
+assemblies:
+  - id: ENG
+    name: Diesel engine, turbocharged, about 700 kW mechanical
+    note: Bought in from an engine supplier as partly completed machinery (Article 11, Annex XI) with an
+      EU declaration of incorporation and assembly instructions.
+  - id: ALT
+    name: Brushless synchronous generator (alternator), 800 kVA, 400 V
+    note: Bought-in component with its own EU declarations; integration is assessed here.
+  - id: CTRL
+    name: Genset controller with HMI, mode selector and event log
+  - id: SAFE
+    name: Safety control channel (safety relay, independent overspeed device, start-inhibit circuit)
+  - id: GW
+    name: Remote monitoring gateway, Ethernet, Modbus TCP
+  - id: SWG
+    name: Low-voltage switchgear compartment with 1250 A air circuit breaker
+  - id: CONT
+    name: 20 ft container, sound attenuated, two personnel doors, end grille, roof access
+  - id: COOL
+    name: Radiator with two electric fans behind the end grille
+  - id: EXH
+    name: Exhaust system with bellows, silencer and stack on the roof
+  - id: FUEL
+    name: Double-walled 1000 l base tank with leak detection and fuel shut-off valve
+  - id: BAT
+    name: 24 V starting batteries (valve-regulated lead-acid) with charger and lockable isolator
+  - id: DOC
+    name: Instructions for use, markings and signs
+
+lifecycle_phases:
+  TRA: Transport and lifting
+  INS: Installation and connection
+  COM: Commissioning
+  OPE: Operation (standby, automatic and manual running, test runs)
+  MAI: Maintenance, inspection and fault finding
+  DEC: Decommissioning and disposal
+
+limits:
+  use:
+    intended_use:
+      - Standby power for the emergency loads of a building or site, started automatically on mains failure
+        or manually for test runs (typically one test run per month).
+      - Island operation only; the set is not synchronised to the public grid.
+      - Outdoor installation on a level concrete foundation on an enclosed site, ambient -20 to +45 degC,
+        altitude up to 1000 m.
+    persons:
+      - Site operators, instructed: start/stop and alarm checks from the outside HMI.
+      - Service technicians, trained by the manufacturer: maintenance with the engine stopped.
+      - Electrically skilled persons: work in the switchgear compartment.
+      - Installation and lifting crews.
+      - Third parties near the container (site staff); no public access to the site.
+    reasonably_foreseeable_misuse:
+      - Entering the container while it is in AUTO standby, i.e. while an automatic start is possible.
+      - Running the set with personnel doors latched open, for cooling on hot days or for inspection.
+      - Removing a fan or belt guard while the engine is running to look for a noise.
+      - Lifting the container with fuel in the tank.
+      - Connecting an unapproved laptop or software to the controller's service port.
+      - Using the container as a storage room for spare parts and canisters.
+    excluded:
+      - Use in potentially explosive atmospheres.
+      - Operation in parallel with the public grid.
+      - Mobile or on-board use; the container is transported empty of fuel and not run while on a vehicle.
+  space:
+    - Footprint 6.06 m x 2.44 m, height 2.90 m plus exhaust stack 1.2 m.
+    - Clearance of 1.5 m around the container for door swing, air intake and service access.
+    - Air intake at the side louvres, cooling air and exhaust out at the end and roof.
+  time:
+    - Design life 20 years or 20 000 running hours, whichever comes first.
+    - Service interval 250 running hours or 12 months; batteries replaced every 3 years.
+  other:
+    - Mass about 11 500 kg with empty fuel tank; lifted by the four top corner castings.
+    - The set is supplied, installed and commissioned by the manufacturer's service.
+
+interfaces:
+  - Site earthing and lightning protection system (connection points on the container).
+  - Load and control cables to the site's transfer switch (start request contact, mains-failure signal).
+  - External emergency-stop input for a site emergency-stop circuit.
+  - Site network for remote monitoring (Ethernet).
+
+risk_assessment:
+  team: Product safety, design (mechanical, electrical, controls), service, engine supplier contact
+  method: docs/method.md
+  standards: model/standards.yaml

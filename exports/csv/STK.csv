@@ -1,0 +1,11 @@
+ID,Text,Type,Status,Safety related,Verification method,Allocation,EHSR,Legal basis,Baseline,Change request
+STK-01,"When the mains supply fails, the generating set shall supply the emergency loads within 15 s.",performance,approved,no,,,,,BL-0.9,
+STK-02,The generating set shall allow all routine operation and checks from outside the container.,functional,approved,yes,,,,,BL-0.9,
+STK-03,The generating set shall allow maintenance with the engine stopped and every start prevented.,functional,approved,yes,,,,,BL-0.9,
+STK-04,The generating set shall report its operating state and alarms to the site network.,functional,approved,no,,,,,BL-0.9,
+STK-05,The generating set shall accept start and stop requests for test runs from authorised users over the site network.,functional,approved,no,,,,,BL-1.1,CR-001
+STK-06,The generating set shall be transportable and liftable as one unit with ISO container handling equipment.,constraint,approved,no,,,,,BL-0.9,
+STK-07,The generating set shall conform to Regulation (EU) 2023/1230 when it is placed on the market from 20 January 2027.,constraint,approved,yes,,,,,BL-0.9,
+STK-08,"The manufacturer shall receive, assess and report vulnerabilities of the set's digital elements during its support period.",constraint,approved,no,,,,,BL-1.0,
+STK-09,The sound pressure level of the running set shall not exceed 75 dB(A) at 7 m.,performance,approved,no,,,,,BL-0.9,
+STK-10,"The generating set shall connect to the site's earthing, load, control and emergency-stop circuits at marked interface points.",constraint,approved,no,,,,,BL-0.9,

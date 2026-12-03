@@ -1,0 +1,311 @@
+# Hazard register: identification (EN ISO 12100 5.4), estimation (5.5), evaluation (5.6) and
+# risk reduction by the three-step method (6.1): 1 inherently safe design, 2 safeguarding and
+# complementary protective measures, 3 information for use.
+# before/after: S severity, Fr exposure, Pr probability of the hazardous event, Av avoidance
+# (model/risk_method.yaml). Measures point to the requirements that make them verifiable.
+
+hazards:
+  - id: HAZ-01
+    title: Container falls or swings while being lifted
+    group: mechanical
+    phases: [TRA, INS]
+    assemblies: [CONT]
+    situation: Crew in the lifting zone while the 11.5 t container is lifted onto the foundation.
+    harm: Crushing
+    before: {S: 4, Fr: 2, Pr: 4, Av: 3}
+    measures:
+      - {id: MEA-01, step: 1, text: "Lifting at the four top corner castings designed for the lifted mass with margin", implemented_by: [SAF-001]}
+      - {id: MEA-02, step: 3, text: "Mass, centre of gravity and lifting points marked on the container", implemented_by: [SAF-002]}
+      - {id: MEA-03, step: 3, text: "Lifting instructions - empty tank, spreader, corner castings only", implemented_by: [SAF-003]}
+    after: {S: 4, Fr: 2, Pr: 1, Av: 3}
+    justification: Lifting of ISO containers by corner castings with a spreader is the state of the art;
+      the remaining risk lies with the organisation of the lifting operation, which the instructions address.
+
+  - id: HAZ-02
+    title: Entanglement or cutting at fans, belt drive or coupling
+    group: mechanical
+    phases: [OPE, MAI]
+    assemblies: [COOL, ENG, ALT]
+    situation: A person reaches towards the running fans, belt drive or engine-alternator coupling,
+      e.g. to locate a noise during a test run.
+    harm: Amputation, death
+    before: {S: 4, Fr: 2, Pr: 3, Av: 5}
+    measures:
+      - {id: MEA-04, step: 2, text: "Fixed guards over fans, belt drive and coupling at EN ISO 13857 distances", implemented_by: [SAF-004]}
+      - {id: MEA-05, step: 2, text: "Guards removable only with a tool, captive fasteners", implemented_by: [SAF-005]}
+      - {id: MEA-06, step: 3, text: "Warning signs at the guards", implemented_by: [SAF-006]}
+    after: {S: 4, Fr: 1, Pr: 1, Av: 5}
+    justification: Fixed guards to EN ISO 14120 at EN ISO 13857 distances are the state of the art for
+      parts that need no access during operation. Access is only needed for maintenance (HAZ-03).
+
+  - id: HAZ-03
+    title: Unexpected start during maintenance
+    group: mechanical
+    phases: [MAI]
+    assemblies: [CTRL, SAFE, GW, BAT]
+    situation: A technician works at the fans or the belt drive with guards removed while the set is
+      in AUTO; a mains failure or a remote request starts the engine.
+    harm: Amputation, death
+    before: {S: 4, Fr: 2, Pr: 3, Av: 5}
+    measures:
+      - {id: MEA-07, step: 2, text: "Start inhibit in MAINTENANCE mode overriding automatic and remote starts (SF-03)", implemented_by: [SAF-007, SAF-009], safety_function: SF-03}
+      - {id: MEA-08, step: 2, text: "Mode selector lockable with a personal padlock", implemented_by: [SAF-008]}
+      - {id: MEA-09, step: 2, text: "Lockable battery isolator for starter and control power", implemented_by: [SAF-010]}
+      - {id: MEA-10, step: 3, text: "Pre-start warning for automatic and remote starts", implemented_by: [SAF-011]}
+      - {id: MEA-11, step: 3, text: "Lockout procedure in the instructions", implemented_by: [SAF-012]}
+    after: {S: 4, Fr: 2, Pr: 1, Av: 5}
+    justification: SF-03 meets its PLr d and is backed by energy isolation (EN ISO 14118); defeating
+      both requires deliberate misuse.
+
+  - id: HAZ-04
+    title: Burns at hot exhaust parts
+    group: thermal
+    phases: [OPE, MAI]
+    assemblies: [EXH, ENG]
+    situation: Contact with the exhaust manifold, turbocharger, pipes or silencer during or shortly after a run.
+    harm: Burns
+    before: {S: 2, Fr: 3, Pr: 3, Av: 3}
+    measures:
+      - {id: MEA-12, step: 2, text: "Insulation or shields on exhaust parts within reach", implemented_by: [SAF-013]}
+      - {id: MEA-13, step: 3, text: "Hot-surface warning signs", implemented_by: [SAF-014]}
+    after: {S: 2, Fr: 3, Pr: 1, Av: 3}
+
+  - id: HAZ-05
+    title: Scalding by hot coolant when the radiator cap is opened
+    group: thermal
+    phases: [MAI]
+    assemblies: [COOL]
+    situation: The filler cap is opened while the cooling system is hot and under pressure.
+    harm: Scalds to face and eyes
+    before: {S: 3, Fr: 2, Pr: 3, Av: 3}
+    measures:
+      - {id: MEA-14, step: 1, text: "Two-stage filler cap that vents before it can be removed", implemented_by: [SAF-015]}
+      - {id: MEA-15, step: 3, text: "Warning label at the filler cap", implemented_by: [SAF-016]}
+    after: {S: 3, Fr: 2, Pr: 1, Av: 3}
+
+  - id: HAZ-06
+    title: Poisoning by exhaust gas inside the container
+    group: material
+    phases: [OPE, MAI]
+    assemblies: [EXH, CONT]
+    situation: Exhaust leaks from a joint or bellows into the engine room while a person is inside during a test run.
+    harm: CO poisoning, death
+    before: {S: 4, Fr: 2, Pr: 2, Av: 5}
+    measures:
+      - {id: MEA-16, step: 1, text: "Gas-tight exhaust system with one bellows as the only flexible element", implemented_by: [SAF-017]}
+      - {id: MEA-17, step: 1, text: "Cooling air flow ventilates the engine room while running", implemented_by: [SAF-018]}
+      - {id: MEA-18, step: 2, text: "CO detector with alarm inside and at the HMI", implemented_by: [SAF-019]}
+      - {id: MEA-19, step: 3, text: "Inspection of exhaust joints at every service", implemented_by: [SAF-020]}
+    after: {S: 4, Fr: 2, Pr: 1, Av: 3}
+    justification: Leak-tight design, forced air flow and a CO alarm make a leak both unlikely and
+      perceptible; no further practicable measure was identified.
+
+  - id: HAZ-07
+    title: Hearing damage from noise inside the container
+    group: noise
+    phases: [OPE, MAI]
+    assemblies: [ENG, CONT]
+    situation: A person stays in the engine room during a run (levels above 105 dB(A) expected).
+    harm: Permanent hearing loss
+    before: {S: 3, Fr: 2, Pr: 4, Av: 3}
+    measures:
+      - {id: MEA-20, step: 1, text: "All routine operation and checks from outside the container", implemented_by: [SAF-021]}
+      - {id: MEA-21, step: 3, text: "Noise declaration in the instructions", implemented_by: [SAF-022]}
+      - {id: MEA-22, step: 3, text: "Hearing protection sign at each door", implemented_by: [SAF-023]}
+    after: {S: 3, Fr: 2, Pr: 2, Av: 3}
+    justification: The engine room noise cannot be reduced at source by the integrator; entry during
+      running is limited to fault finding with hearing protection.
+
+  - id: HAZ-08
+    title: Electric shock at generator terminals or switchgear
+    group: electrical
+    phases: [INS, COM, MAI]
+    assemblies: [ALT, SWG]
+    situation: Contact with live 400 V parts in the terminal box or switchgear compartment.
+    harm: Electrocution
+    before: {S: 4, Fr: 2, Pr: 3, Av: 3}
+    measures:
+      - {id: MEA-23, step: 2, text: "Enclosures at least IP2X, covers removable only with a tool", implemented_by: [SAF-024]}
+      - {id: MEA-24, step: 1, text: "Protective bonding of all exposed conductive parts", implemented_by: [SAF-025]}
+      - {id: MEA-25, step: 2, text: "Circuit breaker lockable in the open position", implemented_by: [SAF-026]}
+      - {id: MEA-26, step: 3, text: "Work restricted to electrically skilled persons with the set isolated", implemented_by: [SAF-027]}
+    after: {S: 4, Fr: 2, Pr: 1, Av: 3}
+    justification: Protection against direct and indirect contact and isolation per EN 60204-1
+      principles is the state of the art.
+
+  - id: HAZ-09
+    title: Arc flash in the switchgear compartment
+    group: electrical
+    phases: [OPE, MAI]
+    assemblies: [SWG]
+    situation: Internal arc fault during switching with a person in front of the compartment.
+    harm: Severe burns, death
+    before: {S: 4, Fr: 2, Pr: 2, Av: 5}
+    measures:
+      - {id: MEA-27, step: 1, text: "Switchgear assembly verified to EN IEC 61439-2", implemented_by: [SAF-028]}
+      - {id: MEA-28, step: 2, text: "Breaker operated with the compartment door closed", implemented_by: [SAF-029]}
+    after: {S: 4, Fr: 2, Pr: 1, Av: 3}
+    justification: A verified assembly operated with the door closed is the state of the art for
+      low-voltage switchgear of this rating.
+
+  - id: HAZ-10
+    title: Fire from fuel or oil on hot exhaust parts
+    group: fire
+    phases: [OPE]
+    assemblies: [FUEL, ENG, EXH]
+    situation: Fuel or oil from a leaking line reaches hot exhaust parts; persons inside or near the container.
+    harm: Burns, smoke inhalation, death
+    before: {S: 4, Fr: 3, Pr: 3, Av: 3}
+    measures:
+      - {id: MEA-29, step: 1, text: "Fuel and oil lines kept away from or shielded against hot exhaust parts", implemented_by: [SAF-030]}
+      - {id: MEA-30, step: 1, text: "Double-walled tank with leak detection", implemented_by: [SAF-033]}
+      - {id: MEA-31, step: 2, text: "Fire detection shutdown with fuel shut-off (SF-04)", implemented_by: [SAF-031, SAF-032], safety_function: SF-04}
+      - {id: MEA-32, step: 3, text: "Fire extinguisher specified in the instructions", implemented_by: [SAF-034]}
+    after: {S: 4, Fr: 3, Pr: 1, Av: 3}
+    justification: Separation of fuel from ignition sources plus detection and fuel shut-off; a fixed
+      extinguishing system was considered and left to the site (customer option).
+
+  - id: HAZ-11
+    title: Break-up of rotating parts after engine overspeed
+    group: mechanical
+    phases: [OPE]
+    assemblies: [ENG, ALT, SAFE]
+    situation: Governor or fuel rack failure lets the engine overspeed; parts of the flywheel, fan or
+      alternator rotor are ejected through the container wall.
+    harm: Struck by ejected parts, death
+    before: {S: 4, Fr: 2, Pr: 2, Av: 5}
+    measures:
+      - {id: MEA-33, step: 2, text: "Independent overspeed shutdown with own sensor (SF-02)", implemented_by: [SAF-035, SAF-036, SAF-037], safety_function: SF-02}
+      - {id: MEA-34, step: 1, text: "Rotating parts designed beyond the trip speed (engine supplier)", implemented_by: [SUP-03, SUP-04]}
+    after: {S: 4, Fr: 2, Pr: 1, Av: 5}
+    justification: Two independent barriers - design margin of the rotating parts and an overspeed trip
+      that does not depend on the governor or the controller.
+
+  - id: HAZ-12
+    title: Person trapped inside the container
+    group: combined
+    phases: [OPE, MAI]
+    assemblies: [CONT]
+    situation: A person inside when a door is locked from outside and the set starts automatically
+      (noise, heat, exhaust).
+    harm: Hearing damage, poisoning, panic, death
+    before: {S: 4, Fr: 1, Pr: 3, Av: 5}
+    measures:
+      - {id: MEA-35, step: 1, text: "Doors openable from inside without key at all times", implemented_by: [SAF-038]}
+      - {id: MEA-36, step: 2, text: "Emergency stop inside next to each door (SF-01)", implemented_by: [SAF-039, SAF-042, SAF-043], safety_function: SF-01}
+      - {id: MEA-37, step: 2, text: "Internal lighting with emergency lighting at the doors", implemented_by: [SAF-040]}
+    after: {S: 4, Fr: 1, Pr: 1, Av: 3}
+
+  - id: HAZ-13
+    title: Slipping, tripping or falling, including from the roof
+    group: mechanical
+    phases: [INS, MAI]
+    assemblies: [CONT, EXH]
+    situation: Oily floor in the engine room; work at the exhaust silencer on the roof 2.9 m above ground.
+    harm: Fractures, head injury
+    before: {S: 3, Fr: 2, Pr: 3, Av: 3}
+    measures:
+      - {id: MEA-38, step: 1, text: "Anti-slip floor and drip trays", implemented_by: [SAF-047]}
+      - {id: MEA-39, step: 2, text: "Anchor points for fall-arrest equipment on the roof", implemented_by: [SAF-048]}
+      - {id: MEA-40, step: 3, text: "Work platform or fall arrest required for roof work", implemented_by: [SAF-049]}
+    after: {S: 3, Fr: 2, Pr: 1, Av: 3}
+
+  - id: HAZ-14
+    title: Errors of fitting at installation
+    group: combined
+    phases: [INS, COM]
+    assemblies: [FUEL, SWG, CONT]
+    situation: Fuel supply and return lines interchanged, wrong phase sequence or missing earthing at installation.
+    harm: Fire, electric shock
+    before: {S: 3, Fr: 1, Pr: 3, Av: 3}
+    measures:
+      - {id: MEA-41, step: 1, text: "Couplings that cannot be interchanged", implemented_by: [SAF-050]}
+      - {id: MEA-42, step: 3, text: "Function marking of terminals and earthing points", implemented_by: [SAF-051]}
+      - {id: MEA-43, step: 3, text: "Commissioning checklist before the first start", implemented_by: [SAF-052]}
+    after: {S: 3, Fr: 1, Pr: 1, Av: 3}
+
+  - id: HAZ-15
+    title: Unauthorised local or remote intervention on the control system
+    group: control-system
+    phases: [OPE, MAI]
+    assemblies: [GW, CTRL, SAFE]
+    situation: Through the site network or the service port someone starts the set, changes protection
+      settings or loads modified software, leading to HAZ-03 or HAZ-11.
+    harm: Amputation, struck by ejected parts, death
+    before: {S: 4, Fr: 2, Pr: 3, Av: 5}
+    measures:
+      - {id: MEA-44, step: 1, text: "Safety functions and their parameters outside the reach of the network", implemented_by: [SAF-053]}
+      - {id: MEA-45, step: 1, text: "Gateway without write access except authenticated start/stop requests", implemented_by: [SAF-054, SAF-081, SAF-082]}
+      - {id: MEA-46, step: 2, text: "Change log, software version display and protected service port", implemented_by: [SAF-055, SAF-056, SAF-057]}
+      - {id: MEA-47, step: 3, text: "Network segregation and vulnerability contact in the instructions", implemented_by: [SAF-058]}
+    after: {S: 4, Fr: 2, Pr: 1, Av: 5}
+    justification: The hazardous effects are blocked by safety functions that the network cannot reach;
+      residual cyber risk is handled by the vulnerability process (docs/process/vulnerability-handling.md).
+
+  - id: HAZ-16
+    title: Uncontrolled state after loss of control power
+    group: control-system
+    phases: [OPE, MAI]
+    assemblies: [CTRL, BAT, FUEL]
+    situation: The 24 V supply fails and returns; the engine keeps running uncontrolled or restarts unexpectedly.
+    harm: Amputation, death
+    before: {S: 4, Fr: 1, Pr: 3, Av: 5}
+    measures:
+      - {id: MEA-48, step: 1, text: "Energise-to-run fuel shut-off - loss of power stops the engine", implemented_by: [SAF-059]}
+      - {id: MEA-49, step: 1, text: "No start on power return unless AUTO and a start request, after warning", implemented_by: [SAF-060]}
+    after: {S: 4, Fr: 1, Pr: 1, Av: 5}
+    justification: Fail-safe fuel shut-off and a defined restart rule; the automatic start in AUTO is the
+      intended function and is covered for maintenance by SF-03.
+
+  - id: HAZ-17
+    title: Lightning strike on the container or exhaust stack
+    group: electrical
+    phases: [OPE]
+    assemblies: [CONT, EXH]
+    situation: Lightning strikes the stack of the outdoor set; persons touching the container.
+    harm: Electric shock, fire
+    before: {S: 4, Fr: 1, Pr: 2, Av: 5}
+    measures:
+      - {id: MEA-50, step: 1, text: "Earthing connection points bonded to the container", implemented_by: [SAF-025]}
+      - {id: MEA-51, step: 3, text: "Connection to the site lightning protection required in the instructions", implemented_by: [SAF-061]}
+    after: {S: 4, Fr: 1, Pr: 1, Av: 5}
+    justification: Lightning protection is part of the site installation; the set provides the bonding
+      and states the requirement.
+
+  - id: HAZ-18
+    title: Battery explosion, acid or short circuit
+    group: material
+    phases: [MAI]
+    assemblies: [BAT]
+    situation: Hydrogen from overcharged batteries ignites during battery work; a tool shorts the terminals.
+    harm: Burns, acid injuries to eyes
+    before: {S: 3, Fr: 2, Pr: 2, Av: 3}
+    measures:
+      - {id: MEA-52, step: 1, text: "Valve-regulated batteries in a ventilated box with terminal covers", implemented_by: [SAF-062]}
+      - {id: MEA-53, step: 1, text: "Temperature-compensated charging", implemented_by: [SAF-063]}
+    after: {S: 3, Fr: 2, Pr: 1, Av: 3}
+
+  - id: HAZ-19
+    title: Manual handling of heavy parts during maintenance
+    group: ergonomic
+    phases: [MAI]
+    assemblies: [BAT, ENG]
+    situation: Batteries (about 60 kg each) and filters are carried in the confined engine room.
+    harm: Back injury
+    before: {S: 2, Fr: 2, Pr: 3, Av: 1}
+    measures:
+      - {id: MEA-54, step: 3, text: "Masses of heavy service parts in the instructions", implemented_by: [SAF-064]}
+    after: {S: 2, Fr: 2, Pr: 3, Av: 1}
+
+  - id: HAZ-20
+    title: Skin contact with fuel, oil and coolant
+    group: material
+    phases: [MAI, DEC]
+    assemblies: [FUEL, ENG, COOL]
+    situation: Fluids are drained during maintenance or at decommissioning.
+    harm: Dermatitis
+    before: {S: 2, Fr: 2, Pr: 3, Av: 1}
+    measures:
+      - {id: MEA-55, step: 1, text: "Drain points reachable without dismantling", implemented_by: [SAF-066]}
+      - {id: MEA-56, step: 3, text: "Fluids, safety data and drain procedure in the instructions", implemented_by: [SAF-065]}
+    after: {S: 2, Fr: 2, Pr: 2, Av: 1}

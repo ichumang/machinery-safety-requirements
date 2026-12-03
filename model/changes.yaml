@@ -1,0 +1,59 @@
+# Baselines and change requests. Objects carry `baseline` (introduced in) and, where a change
+# request introduced or modified them, `cr`. Modified objects keep their previous text in `history`.
+
+baselines:
+  - {id: BL-0.9, date: "2026-10-15", title: Concept - stakeholder and system requirements, first hazard list}
+  - {id: BL-1.0, date: "2026-11-20", title: Design freeze - standby set with read-only remote monitoring}
+  - {id: BL-1.1, date: "2026-12-03", title: CR-001 incorporated - remote start and stop for test runs}
+
+change_requests:
+  - id: CR-001
+    title: Remote start and stop for monthly test runs
+    raised_by: Owner (STK-05)
+    date: "2026-11-25"
+    status: implemented
+    description: >-
+      Owners want to run the monthly test from the building management system instead of
+      sending a person to the container.
+    impact:
+      hazards: [HAZ-03, HAZ-15]
+      analysis: >-
+        A remote start is a new way of starting the engine while a technician may be at the
+        fans (HAZ-03), and a new attack surface on the control system (HAZ-15). SF-03 already blocks
+        every start in MAINTENANCE, and the pre-start warning (SAF-011) already covers remote starts.
+        New: authentication of remote users and rejection of requests in OFF or MAINTENANCE; the
+        gateway is no longer read-only.
+      new_objects: [STK-05, SYS-015, SAF-081, SAF-082, VER-27]
+      changed_objects: [SAF-054]
+      risk_re_estimated: [HAZ-03, HAZ-15]
+      verification_added: [VER-27]
+    substantial_modification:
+      question: >-
+        Is enabling remote start on sets already in the field (BL-1.0) a substantial modification
+        (Article 3(16), Article 18)?
+      assessment: >-
+        The update creates a new way to start the engine. The protective measure against an
+        unwanted start during maintenance (SF-03, PL d) already exists in every BL-1.0 set and is not
+        changed. The new measures (authentication, rejection and logging) are part of the update itself
+        and do not change the safety functions. Under the manufacturer's procedure
+        (docs/process/substantial-modification.md) this is assessed as not substantial for BL-1.0 sets;
+        the field update is still released only with VER-27 passed and the instructions updated.
+      result: not substantial (manufacturer's assessment)
+
+  - id: CR-002
+    title: Cellular modem variant of the gateway
+    raised_by: Sales
+    date: "2026-12-01"
+    status: open
+    description: >-
+      Variant with a cellular modem for sites without a network connection.
+    impact:
+      hazards: [HAZ-15]
+      analysis: >-
+        Open. A radio module brings the Radio Equipment Directive 2014/53/EU, including its
+        delegated act on cybersecurity, into scope, and widens the attack surface of HAZ-15. To be
+        analysed before any requirement is changed.
+      new_objects: []
+      changed_objects: []
+      risk_re_estimated: []
+      verification_added: []
